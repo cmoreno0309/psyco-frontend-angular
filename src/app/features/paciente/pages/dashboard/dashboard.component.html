@@ -1,0 +1,121 @@
+ <app-navbar />
+
+    <main class="min-h-[calc(100vh-4rem)] bg-base-200 py-8 px-4">
+      <div class="max-w-4xl mx-auto animate-fade-in">
+
+        <!-- Header -->
+        <div class="mb-8">
+          <h1 class="text-2xl font-bold">¡Hola de nuevo! 👋</h1>
+          <p class="text-base-content/60">Aquí puedes ver tus próximas sesiones y progreso</p>
+        </div>
+
+        <!-- Countdown -->
+        <div class="bg-gradient-to-br from-secondary to-accent text-white rounded-2xl p-6 mb-6 text-center">
+          <div class="text-4xl font-bold mb-2">3 días 14h</div>
+          <p class="opacity-90">Para tu próxima sesión con Ana María</p>
+          <button class="btn btn-sm bg-white text-primary border-none mt-4 hover:bg-base-200">
+            Ver detalles
+          </button>
+        </div>
+
+        <!-- Oferta de paquete -->
+        @if (mostrarOferta()) {
+          <div class="bg-gradient-to-r from-primary to-secondary text-white rounded-2xl p-6 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+              <div class="flex-1">
+                <h3 class="font-bold text-lg mb-1">🎉 ¿Te gustó tu primera sesión?</h3>
+                <p class="opacity-90 mb-2">Continúa tu proceso con Ana María y ahorra S/. 30</p>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-bold">S/. 180</span>
+                  <span class="line-through opacity-60">S/. 210</span>
+                  <span class="badge bg-white text-primary border-none">-14%</span>
+                </div>
+                <p class="text-sm opacity-80 mt-1">7 sesiones adicionales (8 en total)</p>
+              </div>
+              <button class="btn bg-white text-primary border-none hover:bg-base-200">
+                Comprar paquete →
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- Próximas sesiones -->
+        <div class="card bg-base-100 shadow-lg mb-6">
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="card-title">Próximas sesiones</h2>
+              <button class="btn btn-outline btn-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Agendar
+              </button>
+            </div>
+
+            @for (sesion of sesiones(); track sesion.id) {
+              <div class="flex items-center gap-4 p-4 border border-base-300 rounded-xl mb-3 hover:bg-base-200 cursor-pointer transition-colors">
+                <div class="text-center min-w-[60px]">
+                  <div class="font-bold text-primary">{{ sesion.fecha }}</div>
+                  <div class="text-sm text-base-content/60">{{ sesion.hora }}</div>
+                </div>
+                <div class="flex-1">
+                  <h3 class="font-semibold">Sesión {{ sesion.numeroSesion }} con {{ sesion.psicologoNombre }}</h3>
+                  <p class="text-sm text-base-content/60">
+                    {{ sesion.numeroSesion === 1 ? 'Primera sesión' : 'Seguimiento' }} • 60 min • Online
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="badge" [class.badge-success]="sesion.estado === 'confirmada'" [class.badge-warning]="sesion.estado === 'pendiente'">
+                    {{ sesion.estado === 'confirmada' ? 'Confirmada' : 'Pendiente' }}
+                  </span>
+                  <button class="btn btn-ghost btn-sm btn-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            }
+
+            @if (sesiones().length === 0) {
+              <div class="text-center py-8 text-base-content/60">
+                <p>No tienes sesiones programadas</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Progreso -->
+        <div class="card bg-base-100 shadow-lg">
+          <div class="card-body">
+            <h2 class="card-title mb-4">Tu progreso</h2>
+
+            <div class="flex justify-around mb-4">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">{{ progreso().completadas }}</div>
+                <div class="text-sm text-base-content/60">Completadas</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-accent">{{ progreso().pagadas }}</div>
+                <div class="text-sm text-base-content/60">Pagadas</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-success">{{ progreso().pendientes }}</div>
+                <div class="text-sm text-base-content/60">Pendientes</div>
+              </div>
+            </div>
+
+            <progress
+              class="progress progress-primary w-full"
+              [value]="(progreso().completadas / progreso().pagadas) * 100"
+              max="100"
+            ></progress>
+
+            <p class="text-center text-sm text-base-content/60 mt-4">
+              💡 Después de tu primera sesión podrás adquirir más sesiones
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>

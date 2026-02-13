@@ -1,0 +1,135 @@
+ <app-navbar />
+
+    <main class="animate-fade-in">
+      <!-- Hero Section -->
+      <section class="hero min-h-[70vh] bg-gradient-to-br from-secondary to-accent">
+        <div class="hero-content text-center text-neutral-content py-16">
+          <div class="max-w-2xl">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+              Orientación Psicológica Accesible
+            </h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90">
+              Conecta con psicólogos en formación supervisados
+              <br>
+              <span class="font-semibold">Primera sesión por solo S/. 30</span>
+            </p>
+            <a routerLink="/comenzar" class="btn btn-lg bg-white text-primary hover:bg-base-200 border-none shadow-lg">
+              Comenzar ahora
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="py-16 px-4 bg-base-200">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl font-bold text-center mb-12">¿Por qué OrientaPsi?</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+              <div class="card-body items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <h3 class="card-title">Atención Accesible</h3>
+                <p class="text-base-content/70">
+                  Orientación psicológica de calidad a solo S/. 30 por sesión.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+              <div class="card-body items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h3 class="card-title">Supervisión Profesional</h3>
+                <p class="text-base-content/70">
+                  Estudiantes avanzados bajo supervisión continua de profesionales.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+              <div class="card-body items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="card-title">Flexible y Online</h3>
+                <p class="text-base-content/70">
+                  Sesiones virtuales cuando te convenga, desde cualquier lugar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="py-16 px-4 bg-base-100">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold text-center mb-12">¿Cómo funciona?</h2>
+
+          <ul class="steps steps-vertical lg:steps-horizontal w-full">
+            <li class="step step-primary" data-content="1">
+              <div class="text-left lg:text-center mt-2 lg:mt-4">
+                <h4 class="font-semibold">Responde 3 preguntas</h4>
+                <p class="text-sm text-base-content/60">Verificamos si el servicio es adecuado para ti</p>
+              </div>
+            </li>
+            <li class="step step-primary" data-content="2">
+              <div class="text-left lg:text-center mt-2 lg:mt-4">
+                <h4 class="font-semibold">Elige tu psicólogo/a</h4>
+                <p class="text-sm text-base-content/60">Te mostramos perfiles recomendados</p>
+              </div>
+            </li>
+            <li class="step step-primary" data-content="3">
+              <div class="text-left lg:text-center mt-2 lg:mt-4">
+                <h4 class="font-semibold">Agenda tu primera sesión</h4>
+                <p class="text-sm text-base-content/60">Paga solo S/. 30 para comenzar</p>
+              </div>
+            </li>
+            <li class="step" data-content="✓">
+              <div class="text-left lg:text-center mt-2 lg:mt-4">
+                <h4 class="font-semibold">Inicia tu proceso</h4>
+                <p class="text-sm text-base-content/60">Conéctate por videollamada</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="py-16 px-4 bg-primary text-primary-content">
+        <div class="max-w-2xl mx-auto text-center">
+          <h2 class="text-3xl font-bold mb-4">¿Listo para comenzar?</h2>
+          <p class="mb-8 opacity-90">
+            Da el primer paso hacia tu bienestar emocional. Solo toma 5 minutos.
+          </p>
+          <a routerLink="/comenzar" class="btn btn-lg bg-white text-primary hover:bg-base-200 border-none">
+            Comenzar ahora
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer footer-center p-10 bg-base-200 text-base-content">
+        <aside>
+          <p class="font-bold text-lg">OrientaPsi</p>
+          <p>Orientación psicológica accesible para todos.</p>
+          <p class="text-sm opacity-70">© 2026 OrientaPsi. Todos los derechos reservados.</p>
+        </aside>
+      </footer>
+    </main>

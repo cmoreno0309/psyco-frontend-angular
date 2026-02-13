@@ -1,0 +1,119 @@
+ <app-navbar />
+
+    <main class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 bg-base-200">
+      <div class="card w-full max-w-md bg-base-100 shadow-xl animate-fade-in">
+        <div class="card-body">
+          <h2 class="card-title text-2xl font-bold justify-center mb-2">Iniciar Sesión</h2>
+          <p class="text-center text-base-content/60 mb-6">Ingresa como:</p>
+
+          <!-- Role Selection -->
+          <div class="flex gap-4 mb-6">
+            <label class="flex-1">
+              <input
+                type="radio"
+                name="role"
+                value="paciente"
+                [(ngModel)]="selectedRole"
+                class="peer hidden"
+              />
+              <div class="btn btn-outline w-full peer-checked:btn-primary peer-checked:text-white">
+                <span class="text-lg mr-2">👤</span>
+                Paciente
+              </div>
+            </label>
+            <label class="flex-1">
+              <input
+                type="radio"
+                name="role"
+                value="psicologo"
+                [(ngModel)]="selectedRole"
+                class="peer hidden"
+              />
+              <div class="btn btn-outline w-full peer-checked:btn-primary peer-checked:text-white">
+                <span class="text-lg mr-2">🩺</span>
+                Psicólogo/a
+              </div>
+            </label>
+          </div>
+
+          <!-- Login Form -->
+          <form (ngSubmit)="onSubmit()" class="space-y-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Correo electrónico</span>
+              </label>
+              <input
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="tu&#64;email.com"
+                class="input input-bordered w-full focus:input-primary"
+                required
+              />
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Contraseña</span>
+              </label>
+              <input
+                type="password"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="••••••••"
+                class="input input-bordered w-full focus:input-primary"
+                required
+              />
+              <label class="label">
+                <a href="#" class="label-text-alt link link-hover text-primary">¿Olvidaste tu contraseña?</a>
+              </label>
+            </div>
+
+            @if (error()) {
+              <div class="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ error() }}</span>
+              </div>
+            }
+
+            <button
+              type="submit"
+              class="btn btn-primary w-full"
+              [class.loading]="loading()"
+              [disabled]="loading()"
+            >
+              @if (loading()) {
+                <span class="loading loading-spinner"></span>
+              }
+              Iniciar sesión
+            </button>
+          </form>
+
+          <!-- Demo buttons (para desarrollo) -->
+          <div class="divider text-xs text-base-content/50">MODO DEMO</div>
+          <div class="flex gap-2">
+            <button
+              class="btn btn-outline btn-sm flex-1"
+              (click)="demoLogin('paciente')"
+            >
+              Demo Paciente
+            </button>
+            <button
+              class="btn btn-outline btn-sm flex-1"
+              (click)="demoLogin('psicologo')"
+            >
+              Demo Psicólogo
+            </button>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="text-center text-sm">
+            ¿No tienes cuenta?
+            <a routerLink="/comenzar" class="link link-primary font-semibold">Regístrate aquí</a>
+          </p>
+        </div>
+      </div>
+    </main>
